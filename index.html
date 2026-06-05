@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FocusMate AI — Your intelligent conversation partner. A premium AI-powered chatbot built by Dhanush Varma.">
+    <title>FocusMate AI — Intelligent Chat Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Ambient background orbs -->
+    <div class="ambient-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header" id="app-header">
+            <div class="header-left">
+                <div class="logo-icon" id="logo-icon">
+                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                        <defs>
+                            <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#a855f7"/>
+                                <stop offset="100%" style="stop-color:#6366f1"/>
+                            </linearGradient>
+                        </defs>
+                        <circle cx="14" cy="14" r="12" stroke="url(#logoGrad)" stroke-width="2" fill="none"/>
+                        <circle cx="10" cy="12" r="1.5" fill="url(#logoGrad)"/>
+                        <circle cx="18" cy="12" r="1.5" fill="url(#logoGrad)"/>
+                        <path d="M10 17 Q14 21 18 17" stroke="url(#logoGrad)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="header-title">
+                    <h1>FocusMate AI</h1>
+                    <span class="status-badge" id="status-badge">
+                        <span class="status-dot"></span>
+                        Online
+                    </span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="header-btn" id="btn-export" title="Export Chat" aria-label="Export conversation">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7 10 12 15 17 10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                </button>
+                <button class="header-btn" id="btn-clear" title="Clear Chat" aria-label="Clear chat history">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="3 6 5 6 21 6"/>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                    </svg>
+                </button>
+                <button class="header-btn" id="btn-settings" title="Settings" aria-label="Open settings panel">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Chat Area -->
+        <main class="chat-area" id="chat-area">
+            <!-- Welcome Screen -->
+            <div class="welcome-screen" id="welcome-screen">
+                <div class="welcome-icon">
+                    <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+                        <defs>
+                            <linearGradient id="welcomeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#a855f7"/>
+                                <stop offset="50%" style="stop-color:#6366f1"/>
+                                <stop offset="100%" style="stop-color:#3b82f6"/>
+                            </linearGradient>
+                        </defs>
+                        <circle cx="32" cy="32" r="28" stroke="url(#welcomeGrad)" stroke-width="2.5" fill="none" opacity="0.6"/>
+                        <circle cx="32" cy="32" r="20" stroke="url(#welcomeGrad)" stroke-width="2" fill="none" opacity="0.3"/>
+                        <circle cx="24" cy="28" r="2.5" fill="url(#welcomeGrad)"/>
+                        <circle cx="40" cy="28" r="2.5" fill="url(#welcomeGrad)"/>
+                        <path d="M24 38 Q32 46 40 38" stroke="url(#welcomeGrad)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h2 class="welcome-title">Hello! I'm FocusMate AI</h2>
+                <p class="welcome-subtitle">Your intelligent conversation partner. Ask me about coding, math, career advice, or just chat!</p>
+                <div class="welcome-chips">
+                    <button class="chip" data-prompt="Help me write a Python function to sort a list">
+                        <span class="chip-icon">💻</span> Coding Help
+                    </button>
+                    <button class="chip" data-prompt="Explain the concept of Big O notation">
+                        <span class="chip-icon">📐</span> Math & Logic
+                    </button>
+                    <button class="chip" data-prompt="Give me tips to improve my resume for tech jobs">
+                        <span class="chip-icon">🚀</span> Career Advice
+                    </button>
+                    <button class="chip" data-prompt="What are the best practices for prompt engineering?">
+                        <span class="chip-icon">🧠</span> AI Tips
+                    </button>
+                </div>
+            </div>
+
+            <!-- Messages Container -->
+            <div class="messages-container" id="messages-container"></div>
+
+            <!-- Typing Indicator -->
+            <div class="typing-indicator" id="typing-indicator">
+                <div class="typing-avatar">
+                    <svg width="20" height="20" viewBox="0 0 28 28" fill="none">
+                        <circle cx="14" cy="14" r="12" stroke="url(#logoGrad)" stroke-width="2" fill="none"/>
+                        <circle cx="10" cy="12" r="1.5" fill="#a855f7"/>
+                        <circle cx="18" cy="12" r="1.5" fill="#a855f7"/>
+                        <path d="M10 17 Q14 21 18 17" stroke="#a855f7" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="typing-dots">
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+            </div>
+        </main>
+
+        <!-- Input Area -->
+        <div class="input-area" id="input-area">
+            <div class="input-wrapper">
+                <textarea
+                    id="message-input"
+                    placeholder="Type a message..."
+                    rows="1"
+                    aria-label="Type your message"
+                ></textarea>
+                <button class="send-btn" id="btn-send" title="Send message" aria-label="Send message">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="22" y1="2" x2="11" y2="13"/>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                    </svg>
+                </button>
+            </div>
+            <p class="input-hint">Press <kbd>Enter</kbd> to send · <kbd>Shift+Enter</kbd> for new line</p>
+        </div>
+    </div>
+
+    <!-- Settings Panel Overlay -->
+    <div class="settings-overlay" id="settings-overlay"></div>
+    <aside class="settings-panel" id="settings-panel">
+        <div class="settings-header">
+            <h2>Settings</h2>
+            <button class="settings-close" id="btn-settings-close" aria-label="Close settings">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+        </div>
+        <div class="settings-body">
+            <div class="settings-group">
+                <label class="settings-label" for="system-prompt">System Prompt</label>
+                <p class="settings-desc">Customize how FocusMate AI behaves. This sets the personality and focus area.</p>
+                <textarea
+                    id="system-prompt"
+                    class="settings-textarea"
+                    rows="6"
+                    placeholder="e.g., You are a helpful coding assistant that specializes in Python and JavaScript..."
+                ></textarea>
+            </div>
+            <div class="settings-group">
+                <label class="settings-label">Quick Presets</label>
+                <div class="preset-chips">
+                    <button class="preset-chip" data-preset="You are a friendly and knowledgeable coding tutor. Explain concepts clearly with examples. Focus on Python, JavaScript, and web development.">
+                        💻 Coding Tutor
+                    </button>
+                    <button class="preset-chip" data-preset="You are a career coach specializing in tech. Give actionable resume tips, interview prep advice, and career growth strategies.">
+                        🎯 Career Coach
+                    </button>
+                    <button class="preset-chip" data-preset="You are a creative writing assistant. Help with storytelling, brainstorming ideas, and improving writing style.">
+                        ✍️ Writing Helper
+                    </button>
+                    <button class="preset-chip" data-preset="You are a math tutor. Break down complex problems step by step. Use analogies to make concepts intuitive.">
+                        📊 Math Tutor
+                    </button>
+                    <button class="preset-chip" data-preset="You are a motivational life coach. Provide encouragement, productivity tips, and help set achievable goals.">
+                        🌟 Life Coach
+                    </button>
+                    <button class="preset-chip" data-preset="You are a general-purpose AI assistant. Be helpful, concise, and provide well-structured answers on any topic.">
+                        🤖 General AI
+                    </button>
+                </div>
+            </div>
+            <div class="settings-group">
+                <label class="settings-label" for="response-speed">Response Speed</label>
+                <div class="speed-control">
+                    <input type="range" id="response-speed" min="400" max="3000" value="1200" step="100">
+                    <span class="speed-value" id="speed-value">1.2s</span>
+                </div>
+            </div>
+            <button class="settings-save-btn" id="btn-save-settings">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                Save Settings
+            </button>
+        </div>
+    </aside>
+
+    <script src="script.js"></script>
+</body>
+</html>
